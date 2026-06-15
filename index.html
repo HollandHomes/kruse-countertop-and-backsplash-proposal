@@ -80,12 +80,11 @@
                 This custom proposal outlines the scope of work for the removal of existing countertop systems and the professional installation of premium wood worktops spanning approximately <strong>13.5 linear feet</strong>. Additionally, this document offers Nette Kruse an interactive choice of hardwood species, finish sealants, and an optional <strong>30.7 sq ft custom ceramic backsplash installation package</strong> to complete the kitchen remodel.
             </p>
             
-            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-2">
-                <p class="text-sm text-blue-900 leading-relaxed">
-                    <strong>Project Timeline & Scheduling Note:</strong><br>
-                    • <strong>Phase 1 (Preparation & Fabrication):</strong> Scribing, custom templates, sink opening cutouts, and initial under-sealing are executed on Day 1.<br>
-                    • <strong>Phase 2 (On-Site Multi-Coat Finishing):</strong> Sanding runs and Waterlox protective coatings require a multi-day curing schedule (3 to 4 working days) to guarantee a waterproof, durable result.
-                </p>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-5 mb-2">
+                <p class="text-xs uppercase font-extrabold text-blue-800 tracking-wider mb-2.5"><i class="fa-regular fa-clock mr-1"></i> Dynamic Project Schedule & Note</p>
+                <div id="dynamic-timeline-summary" class="space-y-2 text-sm text-blue-900 leading-relaxed">
+                    <!-- Timeline steps injected dynamically -->
+                </div>
             </div>
         </div>
 
@@ -306,16 +305,17 @@
         <!-- Cost Breakdown Section -->
         <div class="p-8 border-b border-slate-100 no-break">
              <div class="mb-6 pb-6 border-b border-slate-200 text-sm space-y-3">
-                <h4 class="font-bold text-slate-700 uppercase text-xs tracking-wider mb-2">Detailed Invoice Breakdown</h4>
+                <h4 class="font-bold text-slate-700 uppercase text-xs tracking-wider mb-2">Project Investment Summary</h4>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Selected Services & Base Materials Subtotal:</span>
+                    <span class="text-slate-500">Project Subtotal (Standard Cash / Check Rate):</span>
                     <span class="font-semibold text-slate-800" id="breakdown-subtotal">$0.00</span>
                 </div>
-                <div class="flex justify-between">
+                <!-- Hidden breakdown of internal taxes & freight overhead -->
+                <div class="flex justify-between hidden">
                     <span class="text-slate-500" id="tax-label">Estimated Materials Tax (7.0%):</span>
                     <span class="font-semibold text-slate-800" id="breakdown-tax">$0.00</span>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex justify-between hidden">
                     <span class="text-slate-500">Materials Freight & Heavy Handling Fee:</span>
                     <span class="font-semibold text-slate-800" id="breakdown-delivery">$100.00</span>
                 </div>
@@ -350,7 +350,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                     <p class="font-bold text-slate-800 mb-1">1. Deposit (At Signing)</p>
-                    <p class="text-[10px] text-slate-400 mb-3">Secures physical slabs, finishes, tax, and freight delivery.</p>
+                    <p class="text-[10px] text-slate-400 mb-3">Secures materials, finishes, and project logistics.</p>
                     <p class="text-xl font-bold text-blue-600" id="deposit-materials">$0.00</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
@@ -412,15 +412,8 @@
 
              <div class="mb-8">
                 <h4 class="font-bold text-slate-800 mb-4 bg-slate-100 p-3 rounded text-xs uppercase tracking-wider">Estimated Project Timeline</h4>
-                <div class="border-l-4 border-slate-300 pl-4 ml-2 space-y-4">
-                    <div>
-                        <p class="font-bold text-slate-800 text-sm">Phase 1: Procurement & Template Construction</p>
-                        <p class="text-xs text-slate-500 mt-1">Slabs are custom freight delivered to the job site. Final scribing templates are made at the project wall line.</p>
-                    </div>
-                    <div>
-                        <p class="font-bold text-slate-800 text-sm">Phase 2: Splicing, Installation & Protective Coatings</p>
-                        <p class="text-xs text-slate-500 mt-1">Wood blocks are permanently joint-spliced, clamped, and fastened to cabinets. Multiple coats of Waterlox are applied, requiring 24-hour drying sequences per layer.</p>
-                    </div>
+                <div id="dynamic-appendix-timeline" class="border-l-4 border-slate-300 pl-4 ml-2 space-y-4">
+                    <!-- Dynamic appendix timeline items will be rendered here by JS -->
                 </div>
              </div>
 
@@ -555,6 +548,160 @@
             calculateTotal();
         }
 
+        // Dynamic Scheduling and Timeline Calculator
+        function updateTimelineDisplay(isWaterlox, isBacksplash) {
+            const summaryContainer = document.getElementById('dynamic-timeline-summary');
+            const durationDaysSpan = document.getElementById('dynamic-duration-days');
+            const durationNotePara = document.getElementById('dynamic-duration-note');
+            const appendixTimeline = document.getElementById('dynamic-appendix-timeline');
+
+            let totalDays = 0;
+            let timelineHTML = '';
+            let appendixHTML = '';
+            let durationNote = '';
+
+            // Step 1: Demo & Prep (Day 1)
+            let dayCounter = 1;
+            let demoTitle = "Day 1: Demolition & Kitchen Preparation";
+            let demoDesc = "Safe disconnection of plumbing, supply lines, and structural removal of existing countertop systems. " + 
+                           (isBacksplash ? "Heavy scraping, substrate leveling, and cleaning of existing backsplash wall areas to prepare for setting tile. " : "") + 
+                           "Structural cabinet leveling and installation of expansion shims.";
+            
+            timelineHTML += `
+                <div class="flex items-start gap-2.5">
+                    <span class="text-blue-600 font-bold shrink-0 mt-0.5"><i class="fa-solid fa-dumpster"></i></span>
+                    <div>
+                        <strong class="text-slate-800">${demoTitle}:</strong> 
+                        <span class="text-slate-600 text-xs sm:text-sm block mt-0.5">${demoDesc}</span>
+                    </div>
+                </div>
+            `;
+            appendixHTML += `
+                <div>
+                    <p class="font-bold text-slate-800 text-sm">${demoTitle}</p>
+                    <p class="text-xs text-slate-500 mt-1">${demoDesc}</p>
+                </div>
+            `;
+
+            // Step 2: Fabrication & Initial Install (Day 2)
+            dayCounter++;
+            let fabTitle = `Day ${dayCounter}: Custom Wood Scribing & Installation`;
+            let fabDesc = "Precision field-scribing raw slabs to wall profiles, milling miter connections, cutting sink drops, pre-sealing countertop undersides, and final anchor-mounting with expansion-tolerant Z-clips.";
+            
+            timelineHTML += `
+                <div class="flex items-start gap-2.5 mt-2.5">
+                    <span class="text-blue-600 font-bold shrink-0 mt-0.5"><i class="fa-solid fa-compass-drafting"></i></span>
+                    <div>
+                        <strong class="text-slate-800">${fabTitle}:</strong> 
+                        <span class="text-slate-600 text-xs sm:text-sm block mt-0.5">${fabDesc}</span>
+                    </div>
+                </div>
+            `;
+            appendixHTML += `
+                <div>
+                    <p class="font-bold text-slate-800 text-sm">${fabTitle}</p>
+                    <p class="text-xs text-slate-500 mt-1">${fabDesc}</p>
+                </div>
+            `;
+
+            // Step 3: Countertop Finishing / Sealing Stage
+            if (isWaterlox) {
+                let finishStartDay = dayCounter;
+                dayCounter += 2; // Curing covers 3 total days (e.g. Day 2, 3, 4)
+                let finishTitle = `Days ${finishStartDay} – ${dayCounter}: Premium Waterlox Seal & Curing Cycles`;
+                let finishDesc = "Successive multi-grit raw wood sanding passes (up to 220 grit) followed by individual applications of Waterlox Universal Tung Oil sealer and premium water-based Matte H2OLoX topcoats. Requires 24-hour dry-cure windows per layer.";
+                
+                timelineHTML += `
+                    <div class="flex items-start gap-2.5 mt-2.5">
+                        <span class="text-blue-600 font-bold shrink-0 mt-0.5"><i class="fa-solid fa-brush"></i></span>
+                        <div>
+                            <strong class="text-slate-800">${finishTitle}:</strong> 
+                            <span class="text-slate-600 text-xs sm:text-sm block mt-0.5">${finishDesc}</span>
+                        </div>
+                    </div>
+                `;
+                appendixHTML += `
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">${finishTitle}</p>
+                        <p class="text-xs text-slate-500 mt-1">${finishDesc}</p>
+                    </div>
+                `;
+                durationNote = "(Includes necessary multi-coat dry times for the Waterlox system)";
+            } else {
+                let finishTitle = `Day ${dayCounter}: Fast Food-Safe Beeswax & Oil Finishing`;
+                let finishDesc = "Direct, hand-applied organic beeswax and mineral oil rub to deeply satisfy raw grain. Zero-cure timeline allows immediate, standard tabletop usability.";
+                
+                timelineHTML += `
+                    <div class="flex items-start gap-2.5 mt-2.5">
+                        <span class="text-blue-600 font-bold shrink-0 mt-0.5"><i class="fa-solid fa-oil-can"></i></span>
+                        <div>
+                            <strong class="text-slate-800">${finishTitle}:</strong> 
+                            <span class="text-slate-600 text-xs sm:text-sm block mt-0.5">${finishDesc}</span>
+                        </div>
+                    </div>
+                `;
+                appendixHTML += `
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">${finishTitle}</p>
+                        <p class="text-xs text-slate-500 mt-1">${finishDesc}</p>
+                    </div>
+                `;
+                durationNote = "(Beeswax finish provides immediate, zero-cure usability)";
+            }
+
+            // Step 4: Backsplash Tile Stage (If selected - minimum 2 days)
+            if (isBacksplash) {
+                let tileStartDay = dayCounter + 1;
+                dayCounter += 2; // Adds 2 full days for tiling
+                let tileTitle = `Days ${tileStartDay} – ${dayCounter}: Custom Backsplash Tile Installation`;
+                let tileDesc = "Preparation of mortar bounds, laying tiles with premium Schluter All-Set sag-resistant mortar. Day two consists of color-matching grout application, custom sponge-washing, and sealing of joints.";
+                
+                timelineHTML += `
+                    <div class="flex items-start gap-2.5 mt-2.5">
+                        <span class="text-blue-600 font-bold shrink-0 mt-0.5"><i class="fa-solid fa-cubes"></i></span>
+                        <div>
+                            <strong class="text-slate-800">${tileTitle}:</strong> 
+                            <span class="text-slate-600 text-xs sm:text-sm block mt-0.5">${tileDesc}</span>
+                        </div>
+                    </div>
+                `;
+                appendixHTML += `
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">${tileTitle}</p>
+                        <p class="text-xs text-slate-500 mt-1">${tileDesc}</p>
+                    </div>
+                `;
+            }
+
+            // Step 5: Final Reassembly & Detailing (Last Day)
+            let assemblyTitle = `Day ${dayCounter} (Final Afternoon): Plumbing Re-Hook, Sink Drop-In & Detail`;
+            let assemblyDesc = "Inserting the drop-in kitchen sink fixture using heavy 100% waterproof silicone bounds, reconnecting drain traps & supply lines, conducting active water pressure testing, and final site cleanup.";
+            
+            timelineHTML += `
+                <div class="flex items-start gap-2.5 mt-2.5">
+                    <span class="text-blue-600 font-bold shrink-0 mt-0.5"><i class="fa-solid fa-faucet-drip"></i></span>
+                    <div>
+                        <strong class="text-slate-800">${assemblyTitle}:</strong> 
+                        <span class="text-slate-600 text-xs sm:text-sm block mt-0.5">${assemblyDesc}</span>
+                    </div>
+                </div>
+            `;
+            appendixHTML += `
+                <div>
+                    <p class="font-bold text-slate-800 text-sm">${assemblyTitle}</p>
+                    <p class="text-xs text-slate-500 mt-1">${assemblyDesc}</p>
+                </div>
+            `;
+
+            totalDays = dayCounter;
+
+            // Sync dynamic content to DOM
+            if (summaryContainer) summaryContainer.innerHTML = timelineHTML;
+            if (durationDaysSpan) durationDaysSpan.innerText = `${totalDays} Working Days`;
+            if (durationNotePara) durationNotePara.innerText = durationNote;
+            if (appendixTimeline) appendixTimeline.innerHTML = appendixHTML;
+        }
+
         function calculateTotal() {
             if (!selectedMaterial) return;
 
@@ -593,6 +740,10 @@
                 laborTotal += PRICE_ADDON_LABOR;
             }
 
+            // Trigger Dynamic Timeline Updates
+            const isWaterlox = (selectedSub === '1');
+            updateTimelineDisplay(isWaterlox, isBacksplashSelected);
+
             // Compute taxes & fees
             let taxAmt = materialTotal * TAX_RATE;
             let subTotal = laborTotal + materialTotal;
@@ -621,9 +772,9 @@
             
             let finalBalance = grandTotal - depositMaterials - depositStart;
 
-            // Sync values to the Document UI
+            // Sync values to the Document UI (incorporating tax and delivery into the shown subtotal to hide them)
             document.getElementById('grand-total').innerText = formatMoney(grandTotal);
-            document.getElementById('breakdown-subtotal').innerText = formatMoney(subTotal);
+            document.getElementById('breakdown-subtotal').innerText = formatMoney(subTotal + FEE_DELIVERY + taxAmt);
             document.getElementById('breakdown-tax').innerText = formatMoney(taxAmt);
             document.getElementById('breakdown-delivery').innerText = formatMoney(FEE_DELIVERY);
             document.getElementById('breakdown-cc').innerText = formatMoney(ccFeeAmt);
