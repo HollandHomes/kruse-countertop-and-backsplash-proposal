@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal - Holland Family Home Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+        }
+        .option-card.selected { 
+            border-color: #3b82f6; 
+            background-color: #f0f7ff; 
+            box-shadow: 0 4px 12px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -1px rgba(59, 130, 246, 0.06);
+        }
+        .hidden-print { 
+            display: block; 
+        }
+        @media print {
+            .hidden-print { 
+                display: none !important; 
+            }
+            .no-break { 
+                break-inside: avoid; 
+            }
+            body { 
+                background-color: white; 
+            }
+            .shadow-lg { 
+                box-shadow: none !important; 
+            }
+            .border { 
+                border: 1px solid #e2e8f0 !important; 
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen py-10 print:py-0">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-xl overflow-hidden border border-slate-200 print:shadow-none print:border-0">
+        
+        <!-- Header Banner -->
+        <div class="bg-slate-800 text-white p-8 print:bg-white print:text-black print:border-b-2 print:border-slate-800">
+            <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold uppercase tracking-wider">Holland Family</h1>
+                    <h2 class="text-xl font-light text-slate-300 print:text-slate-600">Home Services, Inc.</h2>
+                    <p class="mt-4 text-xs text-slate-400 print:text-slate-500 leading-relaxed">
+                        70 Copperhead Trail<br>
+                        Murphy, NC 28906<br>
+                        828-541-2442 | Thehollandseven@gmail.com
+                    </p>
+                </div>
+                <div class="text-left sm:text-right w-full sm:w-auto">
+                    <h3 class="text-2xl font-bold tracking-tight text-indigo-400 print:text-slate-800">PROPOSAL</h3>
+                    <p class="text-slate-400 text-sm mt-1 print:text-slate-500" id="current-date-display">June 15, 2026</p>
+                    <div class="mt-4 bg-slate-700 p-4 rounded text-left print:bg-slate-100 print:text-black">
+                        <p class="text-[10px] uppercase text-slate-400 font-extrabold mb-1">Prepared For:</p>
+                        <p class="font-bold text-base">Nette Kruse</p>
+                        <p class="text-sm text-slate-200 print:text-slate-700">1290 Cardinal Rd</p>
+                        <p class="text-sm text-slate-200 print:text-slate-700">Murphy, NC 28906</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Overview Section -->
+        <div class="p-8 border-b border-slate-100">
+            <h3 class="text-lg font-bold text-slate-800 mb-3 uppercase tracking-wider">Project Overview</h3>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                This custom proposal outlines the scope of work for the removal of existing countertop systems and the professional installation of premium wood worktops spanning approximately <strong>13.5 linear feet</strong>. Additionally, this document offers Nette Kruse an interactive choice of hardwood species, finish sealants, and an optional <strong>30.7 sq ft custom ceramic backsplash installation package</strong> to complete the kitchen remodel.
+            </p>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-2">
+                <p class="text-sm text-blue-900 leading-relaxed">
+                    <strong>Project Timeline & Scheduling Note:</strong><br>
+                    • <strong>Phase 1 (Preparation & Fabrication):</strong> Scribing, custom templates, sink opening cutouts, and initial under-sealing are executed on Day 1.<br>
+                    • <strong>Phase 2 (On-Site Multi-Coat Finishing):</strong> Sanding runs and Waterlox protective coatings require a multi-day curing schedule (3 to 4 working days) to guarantee a waterproof, durable result.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 1: Required Labor & Services -->
+        <div class="p-8 border-b border-slate-100 bg-slate-50/50">
+            <h3 class="text-lg font-bold text-slate-800 mb-4 uppercase tracking-wider">1. Base Scope of Work (Required Labor & Services)</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-300">
+                            <th class="py-2 font-bold text-slate-500 uppercase text-[11px] tracking-wider">Description</th>
+                            <th class="py-2 text-right font-bold text-slate-500 uppercase text-[11px] tracking-wider w-24">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="base-services-list">
+                        <tr class="border-b border-slate-200">
+                            <td class="py-4 align-top">
+                                <span class="font-bold text-slate-800">Demolition & Cabinet Preparation Services</span><br>
+                                <span class="text-slate-500 text-xs">Safe disconnection of water lines, removal and disposal of 13.5 linear feet of existing laminate/wood tops. Leveling, structural shimming, and preparation of raw cabinets to hold the heavy solid hardwood blocks safely.</span>
+                            </td>
+                            <td class="py-4 text-right font-semibold text-slate-800 align-top" id="display-price-base1">$400.00</td>
+                        </tr>
+                        <tr class="border-b border-slate-200">
+                            <td class="py-4 align-top">
+                                <span class="font-bold text-slate-800">Hardwood Custom Fabrication & Installation Labor</span><br>
+                                <span class="text-slate-500 text-xs">Precision scribing, templating, and layout cuts. Cutting sink drop-in contours and structural fixture paths. Tightening field joint seams using waterproof miter bolt setups. Mounting countertops using expansion-tolerant Z-clips. (Labor budgeted at a highly competitive $600/day over the 4-day multi-coat finishing cycle).</span>
+                                <span class="text-[11px] text-blue-600 font-semibold mt-1.5 block"><i class="fa-solid fa-circle-info mr-1"></i>Note: Structural cabinet modifications and pre-existing code updates are excluded.</span>
+                            </td>
+                            <td class="py-4 text-right font-semibold text-slate-800 align-top" id="display-price-base2">$2,000.00</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td class="py-4 font-bold text-slate-800 text-right">Base Scope Subtotal:</td>
+                            <td class="py-4 text-right font-bold text-slate-900 text-base border-t border-slate-200" id="display-base-total">$2,400.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 2: Material Package Selection -->
+        <div class="p-8 border-b border-slate-100 no-break">
+            <h3 class="text-lg font-bold text-slate-800 mb-2 uppercase tracking-wider flex justify-between items-center">
+                2. Select Wood Material Package
+                <span class="text-[10px] bg-amber-100 text-amber-800 px-2.5 py-1 rounded font-bold uppercase tracking-wider hidden-print">Selection Required</span>
+            </h3>
+            <p class="text-slate-500 mb-6 text-xs leading-relaxed">Please choose one of the following premium hardwood material packages for the 13.5 linear foot footprint.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Option A: Maple (Default) -->
+                <div id="card-mat-maple" class="option-card border-2 border-slate-200 rounded-xl p-5 cursor-pointer" onclick="selectMaterial('maple')">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="font-bold text-base text-slate-800">Hard Maple Package <span class="text-xs font-semibold text-slate-400">(Default)</span></div>
+                        <div class="h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors" id="radio-mat-maple">
+                            <div class="h-2.5 w-2.5 rounded-full bg-blue-600 hidden"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3 leading-relaxed font-normal">
+                        Sparrow Peak Maple. Light blonde uniform grain with high impact resistance and closed-grain density.
+                    </p>
+                    <div class="flex justify-between items-center text-[10px] text-slate-400">
+                        <span>Hardness: ~1,450 (High)</span>
+                        <span class="font-semibold text-slate-700">10' ($529) | 6' ($279)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-800 text-right mt-3" id="price-display-mat-maple">$808.00</div>
+                </div>
+
+                <!-- Option B: Acacia -->
+                <div id="card-mat-acacia" class="option-card border-2 border-slate-200 rounded-xl p-5 cursor-pointer" onclick="selectMaterial('acacia')">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="font-bold text-base text-slate-800">Dense Acacia Package</div>
+                        <div class="h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors" id="radio-mat-acacia">
+                            <div class="h-2.5 w-2.5 rounded-full bg-blue-600 hidden"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3 leading-relaxed font-normal">
+                        Contrasting interlocking grain features. Warm golden-brown accents with natural mineral highlights.
+                    </p>
+                    <div class="flex justify-between items-center text-[10px] text-slate-400">
+                        <span>Hardness: ~1,750 (Very High)</span>
+                        <span class="font-semibold text-slate-700">10' ($419) | 6' ($259)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-800 text-right mt-3" id="price-display-mat-acacia">$678.00</div>
+                </div>
+
+                <!-- Option C: Walnut -->
+                <div id="card-mat-walnut" class="option-card border-2 border-slate-200 rounded-xl p-5 cursor-pointer" onclick="selectMaterial('walnut')">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="font-bold text-base text-slate-800">Luxury Black Walnut Package</div>
+                        <div class="h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors" id="radio-mat-walnut">
+                            <div class="h-2.5 w-2.5 rounded-full bg-blue-600 hidden"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3 leading-relaxed font-normal">
+                        Premium select American Walnut. Rich chocolate hues that add highly sophisticated warmth and patina.
+                    </p>
+                    <div class="flex justify-between items-center text-[10px] text-slate-400">
+                        <span>Hardness: ~1,010 (Medium)</span>
+                        <span class="font-semibold text-slate-700">10' ($679) | 6' ($429)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-800 text-right mt-3" id="price-display-mat-walnut">$1,108.00</div>
+                </div>
+
+                <!-- Option D: Birch -->
+                <div id="card-mat-birch" class="option-card border-2 border-slate-200 rounded-xl p-5 cursor-pointer" onclick="selectMaterial('birch')">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="font-bold text-base text-slate-800">Classic Birch Package</div>
+                        <div class="h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors" id="radio-mat-birch">
+                            <div class="h-2.5 w-2.5 rounded-full bg-blue-600 hidden"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3 leading-relaxed font-normal">
+                        Uniform light timber. Exceptional strength-to-weight ratio, stains beautifully, and sands to a glass finish.
+                    </p>
+                    <div class="flex justify-between items-center text-[10px] text-slate-400">
+                        <span>Hardness: ~1,260 (Medium)</span>
+                        <span class="font-semibold text-slate-700">10' ($339) | 6' ($189)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-800 text-right mt-3" id="price-display-mat-birch">$528.00</div>
+                </div>
+
+                <!-- Option E: Oak -->
+                <div id="card-mat-oak" class="option-card border-2 border-slate-200 rounded-xl p-5 cursor-pointer col-span-1 md:col-span-2" onclick="selectMaterial('oak')">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="font-bold text-base text-slate-800">Traditional White Oak Package</div>
+                        <div class="h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors" id="radio-mat-oak">
+                            <div class="h-2.5 w-2.5 rounded-full bg-blue-600 hidden"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3 leading-relaxed font-normal">
+                        Stately White Oak with distinctive ray patterns. Highly tannin-rich wood that resists water damage.
+                    </p>
+                    <div class="flex justify-between items-center text-[10px] text-slate-400">
+                        <span>Hardness: ~1,360 (High)</span>
+                        <span class="font-semibold text-slate-700">10' ($519) | 6' ($409)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-800 text-right mt-3" id="price-display-mat-oak">$928.00</div>
+                </div>
+            </div>
+
+            <!-- Print-Only Chosen Materials Display -->
+            <div class="mt-4 p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs font-semibold text-indigo-950 uppercase tracking-wide">
+                <i class="fa-solid fa-tree mr-1"></i> Chosen Countertop Configuration: <span id="print-chosen-wood" class="text-slate-800">Hard Maple</span> Slabs
+            </div>
+        </div>
+
+        <!-- Section 3: Finishing Packages -->
+        <div class="p-8 border-b border-slate-100 no-break">
+            <h3 class="text-lg font-bold text-slate-800 mb-2 uppercase tracking-wider flex justify-between items-center">
+                3. Select Countertop Finishing System
+                <span class="text-[10px] bg-amber-100 text-amber-800 px-2.5 py-1 rounded font-bold uppercase tracking-wider hidden-print">Selection Required</span>
+            </h3>
+            <p class="text-slate-500 mb-6 text-xs leading-relaxed">Please select your protective sealer and sanding package below.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Finish 1 -->
+                <div id="card-sub-1" class="option-card selected border-2 border-blue-600 bg-blue-50/50 rounded-xl p-6 cursor-pointer" onclick="selectSub('1')">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="font-bold text-base text-slate-800">Waterlox Tung Oil System <span class="text-xs font-semibold text-blue-600">(Highly Recommended)</span></div>
+                        <div class="h-6 w-6 rounded-full border-2 border-blue-600 flex items-center justify-center" id="radio-sub-1">
+                            <div class="h-3 w-3 rounded-full bg-blue-600"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Includes Waterlox Universal Tung Oil base sealer & Matte H2OLoX water-based topcoats. Provides deep moisture protection around sink cutouts.</p>
+                    <div class="text-xl font-bold text-slate-800 text-right mt-4" id="price-display-sub-1">$245.00</div>
+                </div>
+
+                <!-- Finish 2 -->
+                <div id="card-sub-2" class="option-card border-2 border-slate-200 rounded-xl p-6 cursor-pointer" onclick="selectSub('2')">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="font-bold text-base text-slate-800">Food-Safe Oil & Beeswax finish</div>
+                        <div class="h-6 w-6 rounded-full border-2 border-slate-300 flex items-center justify-center" id="radio-sub-2">
+                            <div class="h-3 w-3 rounded-full bg-blue-600 hidden"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Organic mineral oil and food-grade beeswax finish. Safe for direct food prep, but requires ongoing monthly re-application by homeowner.</p>
+                    <div class="text-xl font-bold text-slate-800 text-right mt-4" id="price-display-sub-2">$120.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Optional Add-Ons -->
+        <div class="p-8 border-b border-slate-100 bg-slate-50/50 no-break">
+            <h3 class="text-lg font-bold text-slate-800 mb-4 uppercase tracking-wider">4. Optional Project Add-Ons</h3>
+            <div class="flex flex-col bg-white p-5 rounded-xl border border-slate-200 gap-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start">
+                        <input type="checkbox" id="check-addon-1" class="h-5 w-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500 mt-0.5 cursor-pointer" onchange="calculateTotal()">
+                        <label for="check-addon-1" class="ml-3 block text-slate-800 font-semibold text-sm cursor-pointer select-none">
+                            Custom Tile Backsplash Installation (30.7 sq ft Area)
+                            <span class="block text-xs text-slate-500 font-normal mt-1 leading-relaxed">
+                                Includes <strong>$1,000.00 labor</strong> for layout preparation, setting tiles, custom grouting, and cleanup. Includes a <strong id="desc-addon-mat-total">$415.00</strong> material package (covering a <span id="desc-tile-allowance-cost">$340.00</span> tile allowance at <strong class="text-slate-800">$<span id="desc-tile-rate">10.00</span>/sq ft</strong> for 34 sq ft to include 10% waste, 1 bag of premium Schluter All-Set sag-resistant mortar, and a color-matching grout bag).
+                            </span>
+                        </label>
+                    </div>
+                    <div class="font-bold text-slate-800 whitespace-nowrap text-lg sm:text-right" id="display-price-addon">+$1,415.00</div>
+                </div>
+
+                <!-- Interactive Customer Tile Allowance Selector (Hidden in Print) -->
+                <div class="mt-2 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500 no-print bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="fa-solid fa-calculator text-blue-500"></i> Tile Selection Cost Estimator</span>
+                        <p class="text-[11px] text-slate-500">Slide or enter your target tile price per sq ft to see its immediate impact on the overall budget.</p>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                        <input type="range" id="input-tile-allowance-slider" min="2.00" max="30.00" step="0.50" value="10.00" class="w-32 sm:w-40 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <div class="flex items-center bg-white border border-slate-300 rounded px-2.5 py-1.5 shadow-sm">
+                            <span class="mr-0.5 font-bold text-slate-500 text-xs">$</span>
+                            <input type="number" id="input-tile-allowance" value="10.00" step="0.50" min="0" class="w-12 text-sm font-bold text-slate-800 focus:outline-none text-center">
+                            <span class="ml-1 font-semibold text-slate-400 text-[10px]">/sq ft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cost Breakdown Section -->
+        <div class="p-8 border-b border-slate-100 no-break">
+             <div class="mb-6 pb-6 border-b border-slate-200 text-sm space-y-3">
+                <h4 class="font-bold text-slate-700 uppercase text-xs tracking-wider mb-2">Detailed Invoice Breakdown</h4>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Selected Services & Base Materials Subtotal:</span>
+                    <span class="font-semibold text-slate-800" id="breakdown-subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500" id="tax-label">Estimated Materials Tax (7.0%):</span>
+                    <span class="font-semibold text-slate-800" id="breakdown-tax">$0.00</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Materials Freight & Heavy Handling Fee:</span>
+                    <span class="font-semibold text-slate-800" id="breakdown-delivery">$100.00</span>
+                </div>
+                <div class="flex justify-between hidden text-indigo-700 font-medium" id="row-cc-fee">
+                    <span>Credit Card Processing Surcharge (4%):</span>
+                    <span id="breakdown-cc">$0.00</span>
+                </div>
+            </div>
+
+            <!-- CC processing toggle -->
+            <div class="mb-6 flex items-center justify-end no-print">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" id="use-credit-card" class="h-5 w-5 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500" onchange="calculateTotal()">
+                    <span class="ml-2 text-xs font-semibold text-slate-600 select-none">Pay with Credit Card? (Adds 4% Bank Surcharge)</span>
+                </label>
+            </div>
+
+            <!-- Grand Total Display Box -->
+            <div class="p-6 bg-slate-900 text-white rounded-xl shadow-inner border border-slate-800 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-4">
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-1">Total Estimated Project Cost:</h4>
+                    <p class="text-xs text-slate-500 font-sans italic">Please make selections above to dynamically calculate</p>
+                </div>
+                <div class="text-4xl font-black text-indigo-300" id="grand-total">---</div>
+            </div>
+        </div>
+
+        <!-- 3-Stage Milestone Payment Schedule -->
+        <div class="p-8 border-b border-slate-100 bg-slate-50/50 no-break">
+            <h3 class="text-base font-bold text-slate-800 mb-4 uppercase tracking-wider">Milestone Payment Schedule</h3>
+            <p class="text-xs text-slate-500 mb-4">To balance logistics, the total project investment is broken into three secure payments:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="font-bold text-slate-800 mb-1">1. Deposit (At Signing)</p>
+                    <p class="text-[10px] text-slate-400 mb-3">Secures physical slabs, finishes, tax, and freight delivery.</p>
+                    <p class="text-xl font-bold text-blue-600" id="deposit-materials">$0.00</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="font-bold text-slate-800 mb-1">2. Project Start</p>
+                    <p class="text-[10px] text-slate-400 mb-3">Covers 30% of scheduled fabrication labor to reserve dates.</p>
+                    <p class="text-xl font-bold text-blue-600" id="deposit-start">$0.00</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="font-bold text-slate-800 mb-1">3. Completion Balance</p>
+                    <p class="text-[10px] text-slate-400 mb-3">Remaining 70% labor balance due upon final cleanup & testing.</p>
+                    <p class="text-xl font-bold text-gray-800" id="balance-amount">$0.00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signatures & Acceptance -->
+        <div class="p-8 mt-4 no-break">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label for="client-name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Client Printed Name</label>
+                    <input type="text" id="client-name" value="Nette Kruse" class="mt-1 block w-full bg-slate-50 px-3 py-2 border border-slate-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm font-semibold text-slate-800">
+                </div>
+                <div>
+                    <label for="date" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Date of Signature</label>
+                    <input type="date" id="date" class="mt-1 block w-full bg-slate-50 px-3 py-2 border border-slate-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm">
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Client Digital Signature</label>
+                    <canvas id="signature-pad" class="w-full h-[120px]"></canvas>
+                    <div class="mt-2 text-right">
+                        <button onclick="clearSignature()" class="text-xs text-slate-400 hover:text-red-500 hover:underline transition-all no-print">Clear Signature</button>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-2">Contractor Authorized Signature</p>
+                    <div class="p-5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-center relative h-[120px]">
+                        <span class="font-serif italic text-lg text-slate-500 select-none">Holland Family Home Services</span>
+                        <span class="absolute right-4 bottom-2 text-[10px] text-slate-400">Officer Authorized</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-6 border-t-2 border-dashed border-slate-200 no-print">
+                <div class="mt-4 flex justify-center">
+                    <button onclick="window.print()" class="px-8 py-4 bg-slate-800 text-white font-bold rounded-xl shadow-md hover:bg-slate-900 hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                        🖨️ Save as PDF / Print Proposal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appendix Details -->
+        <div class="mt-12 pt-6 border-t-8 border-slate-100 page-break p-8">
+             <h3 class="text-xl font-extrabold mb-6 uppercase text-slate-800 tracking-tight text-center">Appendix: Terms & Technical Specifications</h3>
+             <hr class="mb-6 border-slate-200">
+
+             <div class="mb-8">
+                <h4 class="font-bold text-slate-800 mb-4 bg-slate-100 p-3 rounded text-xs uppercase tracking-wider">Estimated Project Timeline</h4>
+                <div class="border-l-4 border-slate-300 pl-4 ml-2 space-y-4">
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">Phase 1: Procurement & Template Construction</p>
+                        <p class="text-xs text-slate-500 mt-1">Slabs are custom freight delivered to the job site. Final scribing templates are made at the project wall line.</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">Phase 2: Splicing, Installation & Protective Coatings</p>
+                        <p class="text-xs text-slate-500 mt-1">Wood blocks are permanently joint-spliced, clamped, and fastened to cabinets. Multiple coats of Waterlox are applied, requiring 24-hour drying sequences per layer.</p>
+                    </div>
+                </div>
+             </div>
+
+            <div class="grid sm:grid-cols-2 gap-8 text-xs text-slate-600">
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase text-[10px] tracking-wider text-indigo-900">Scope Clarifications</h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-500">
+                        <li><strong>Material Safety:</strong> Heavy solid countertops are fastened using slotted expanders to absorb North Carolina seasonal expansion.</li>
+                        <li><strong>Plumbing Scope:</strong> Standard installation and silicone sealing of drop-in sink are included. Complex structural line upgrades are excluded.</li>
+                        <li><strong>Backsplash Prep:</strong> Backsplash installation option includes structural tile alignment checks, applying tile adhesive, layout placing, custom grout application, and sealant lines.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase text-[10px] tracking-wider text-indigo-900">Conditions & Exclusions</h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-500">
+                        <li><strong>Product Availability:</strong> Quoted wood slabs and finishes are subject to availability.</li>
+                        <li><strong>Hidden Cabinet Damages:</strong> Quote assumes sound base structures. Repairs of underlying rotten framing are billed at a flat rate of $65.00/hour + parts.</li>
+                        <li><strong>Paint Work:</strong> Paint work and detailed cabinet staining are completely excluded.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculations Engine -->
+    <script>
+        // --- 1. BASE SERVICES CONFIGURATION (Countertop Labor) ---
+        const PRICE_BASE_1 = 400.00;   // Prep, wash & cabinet leveling
+        const PRICE_BASE_2 = 2000.00;  // Countertop Installation Labor ($600/day over 4 days minus prep)
+        const TOTAL_BASE = PRICE_BASE_1 + PRICE_BASE_2;
+
+        // --- 2. WOOD MATERIALS MATRIX ---
+        const WOOD_MAT_PRICING = {
+            maple: { label: "Hard Maple", cost: 808.00 },
+            acacia: { label: "Dense Acacia", cost: 678.00 },
+            walnut: { label: "Luxury Black Walnut", cost: 1108.00 },
+            birch: { label: "Classic Birch", cost: 528.00 },
+            oak: { label: "Traditional White Oak", cost: 928.00 }
+        };
+
+        // --- 3. SUB/HARDWARE FINISH OPTIONS ---
+        const PRICE_SUB_1_TOTAL = 245.00;  // Waterlox Finishes + Z-Clips pack
+        const PRICE_SUB_1_MAT   = 245.00;  
+        
+        const PRICE_SUB_2_TOTAL = 120.00;  // Oil & Wax finish pack
+        const PRICE_SUB_2_MAT   = 120.00;
+
+        // --- 4. OPTIONAL BACKSPLASH ADD-ON CONFIGURATION ---
+        const PRICE_ADDON_LABOR = 1000.00; // Flat installer labor
+
+        // --- 5. FIXED FEES & TAX TERMS ---
+        const FEE_DELIVERY = 100.00;   // Material delivery fee
+        const TAX_RATE = 0.07;         // Material Sales Tax Rate (7%)
+        const CC_FEE_RATE = 0.04;      // Credit card fee bank charge (4%)
+
+        // Selection State variables
+        let selectedMaterial = 'maple'; // Default species is Maple
+        let selectedSub = '1';          // Default finish is Option 1
+
+        // Initialize UI Displays on load
+        document.getElementById('display-price-base1').innerText = formatMoney(PRICE_BASE_1);
+        document.getElementById('display-price-base2').innerText = formatMoney(PRICE_BASE_2);
+        document.getElementById('display-base-total').innerText = formatMoney(TOTAL_BASE);
+        
+        // Populate wood totals
+        document.getElementById('price-display-mat-maple').innerText = formatMoney(WOOD_MAT_PRICING.maple.cost);
+        document.getElementById('price-display-mat-acacia').innerText = formatMoney(WOOD_MAT_PRICING.acacia.cost);
+        document.getElementById('price-display-mat-walnut').innerText = formatMoney(WOOD_MAT_PRICING.walnut.cost);
+        document.getElementById('price-display-mat-birch').innerText = formatMoney(WOOD_MAT_PRICING.birch.cost);
+        document.getElementById('price-display-mat-oak').innerText = formatMoney(WOOD_MAT_PRICING.oak.cost);
+
+        // Populate finish totals
+        document.getElementById('price-display-sub-1').innerText = formatMoney(PRICE_SUB_1_TOTAL);
+        document.getElementById('price-display-sub-2').innerText = formatMoney(PRICE_SUB_2_TOTAL);
+
+        // Run default state trigger
+        selectMaterial('maple');
+
+        function formatMoney(amount) {
+            return '$' + amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
+        // Calculates backsplash material package based on customizable rate
+        function getBacksplashMatCost() {
+            const tileRate = parseFloat(document.getElementById('input-tile-allowance').value) || 0;
+            const tileAllowanceCost = 34 * tileRate;
+            return tileAllowanceCost + 50.00 + 25.00; // Tile allowance + $50 Mortar + $25 Grout
+        }
+
+        function selectMaterial(opt) {
+            selectedMaterial = opt;
+            
+            // Remove selection styles across all cards
+            const speciesKeys = Object.keys(WOOD_MAT_PRICING);
+            speciesKeys.forEach(key => {
+                document.getElementById('card-mat-' + key).classList.remove('selected', 'border-blue-600', 'bg-blue-50/50');
+                document.getElementById('radio-mat-' + key).classList.remove('border-blue-600');
+                document.getElementById('radio-mat-' + key).querySelector('div').classList.add('hidden');
+            });
+
+            // Apply selected styles to active card
+            const activeCard = document.getElementById('card-mat-' + opt);
+            activeCard.classList.add('selected', 'border-blue-600', 'bg-blue-50/50');
+            const radio = document.getElementById('radio-mat-' + opt);
+            radio.classList.add('border-blue-600');
+            radio.querySelector('div').classList.remove('hidden');
+
+            // Update Printed Chosen Material Label
+            document.getElementById('print-chosen-wood').innerText = WOOD_MAT_PRICING[opt].label;
+
+            calculateTotal();
+        }
+
+        function selectSub(opt) {
+            selectedSub = opt;
+            
+            // Remove selection styles
+            document.getElementById('card-sub-1').classList.remove('selected', 'border-blue-600', 'bg-blue-50/50');
+            document.getElementById('card-sub-2').classList.remove('selected', 'border-blue-600', 'bg-blue-50/50');
+            document.getElementById('radio-sub-1').classList.remove('border-blue-600');
+            document.getElementById('radio-sub-2').classList.remove('border-blue-600');
+            document.getElementById('radio-sub-1').querySelector('div').classList.add('hidden');
+            document.getElementById('radio-sub-2').querySelector('div').classList.add('hidden');
+
+            // Apply selected styles
+            const card = document.getElementById('card-sub-' + opt);
+            card.classList.add('selected', 'border-blue-600', 'bg-blue-50/50');
+            const radio = document.getElementById('radio-sub-' + opt);
+            radio.classList.add('border-blue-600');
+            radio.querySelector('div').classList.remove('hidden');
+
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            if (!selectedMaterial) return;
+
+            let laborTotal = TOTAL_BASE;
+            let materialTotal = 0;
+
+            // Compute selected wood slabs cost from configuration matrix
+            materialTotal += WOOD_MAT_PRICING[selectedMaterial].cost;
+
+            // Compute selected finish cost
+            if (selectedSub === '1') {
+                materialTotal += PRICE_SUB_1_MAT;
+                laborTotal += (PRICE_SUB_1_TOTAL - PRICE_SUB_1_MAT);
+            }
+            if (selectedSub === '2') {
+                materialTotal += PRICE_SUB_2_MAT;
+                laborTotal += (PRICE_SUB_2_TOTAL - PRICE_SUB_2_MAT);
+            }
+
+            // Get dynamic backsplash material configuration
+            const backsplashMatCost = getBacksplashMatCost();
+            const backsplashTotal = PRICE_ADDON_LABOR + backsplashMatCost;
+
+            // Update description tags in backsplash card dynamically
+            document.getElementById('display-price-addon').innerText = "+" + formatMoney(backsplashTotal);
+            document.getElementById('desc-addon-mat-total').innerText = formatMoney(backsplashMatCost);
+            
+            const currentTileRate = parseFloat(document.getElementById('input-tile-allowance').value) || 0;
+            document.getElementById('desc-tile-allowance-cost').innerText = formatMoney(34 * currentTileRate);
+            document.getElementById('desc-tile-rate').innerText = currentTileRate.toFixed(2);
+
+            // Compute optional tile backsplash add-on cost
+            const isBacksplashSelected = document.getElementById('check-addon-1').checked;
+            if (isBacksplashSelected) {
+                materialTotal += backsplashMatCost;
+                laborTotal += PRICE_ADDON_LABOR;
+            }
+
+            // Compute taxes & fees
+            let taxAmt = materialTotal * TAX_RATE;
+            let subTotal = laborTotal + materialTotal;
+            let grandTotal = subTotal + FEE_DELIVERY + taxAmt;
+
+            // Credit Card Fee Calculation
+            let ccFeeAmt = 0;
+            const useCC = document.getElementById('use-credit-card').checked;
+            if (useCC) {
+                ccFeeAmt = grandTotal * CC_FEE_RATE;
+                grandTotal += ccFeeAmt;
+                document.getElementById('row-cc-fee').classList.remove('hidden');
+            } else {
+                document.getElementById('row-cc-fee').classList.add('hidden');
+            }
+
+            // Milestone Payment Schedule Calculations
+            let depositMaterials = materialTotal + taxAmt + FEE_DELIVERY;
+            let depositStart = laborTotal * 0.30;
+            
+            // Adjust deposits if client selects credit card payment route
+            if (useCC) {
+                depositMaterials = depositMaterials * (1 + CC_FEE_RATE);
+                depositStart = depositStart * (1 + CC_FEE_RATE);
+            }
+            
+            let finalBalance = grandTotal - depositMaterials - depositStart;
+
+            // Sync values to the Document UI
+            document.getElementById('grand-total').innerText = formatMoney(grandTotal);
+            document.getElementById('breakdown-subtotal').innerText = formatMoney(subTotal);
+            document.getElementById('breakdown-tax').innerText = formatMoney(taxAmt);
+            document.getElementById('breakdown-delivery').innerText = formatMoney(FEE_DELIVERY);
+            document.getElementById('breakdown-cc').innerText = formatMoney(ccFeeAmt);
+            
+            document.getElementById('deposit-materials').innerText = formatMoney(depositMaterials);
+            document.getElementById('deposit-start').innerText = formatMoney(depositStart);
+            document.getElementById('balance-amount').innerText = formatMoney(finalBalance);
+        }
+
+        // Attach recalculation event listeners
+        const useCreditCard = document.getElementById('use-credit-card');
+        const inputTileAllowance = document.getElementById('input-tile-allowance');
+        const inputTileAllowanceSlider = document.getElementById('input-tile-allowance-slider');
+        const recalculateTriggers = [useCreditCard, inputTileAllowance, inputTileAllowanceSlider];
+        
+        recalculateTriggers.forEach(element => {
+            if (element) {
+                element.addEventListener('input', calculateTotal);
+                element.addEventListener('change', calculateTotal);
+            }
+        });
+
+        // Sync slider & numeric input
+        if (inputTileAllowanceSlider && inputTileAllowance) {
+            inputTileAllowanceSlider.addEventListener('input', (e) => {
+                inputTileAllowance.value = parseFloat(e.target.value).toFixed(2);
+                calculateTotal();
+            });
+            inputTileAllowance.addEventListener('input', (e) => {
+                inputTileAllowanceSlider.value = e.target.value || 0;
+                calculateTotal();
+            });
+        }
+
+        // Set default date to today
+        const dateField = document.getElementById('date');
+        const displayDate = document.getElementById('current-date-display');
+        const today = new Date();
+        dateField.value = today.toISOString().split('T')[0];
+        
+        // Format printed date dynamically
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        displayDate.textContent = today.toLocaleDateString('en-US', options);
+
+        dateField.addEventListener('change', () => {
+            const selectDate = new Date(dateField.value + 'T12:00:00');
+            displayDate.textContent = selectDate.toLocaleDateString('en-US', options);
+        });
+
+        // --- Signature Pad Logic ---
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            ctx.scale(ratio, ratio);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        setTimeout(resizeCanvas, 300);
+
+        function getPos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+        
+        function start(e) { 
+            drawing = true; 
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            e.preventDefault();
+        }
+
+        // Fix touch scrolling offset
+        function getTouchPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: e.touches[0].clientX - rect.left,
+                y: e.touches[0].clientY - rect.top
+            };
+        }
+
+        function stop() { 
+            drawing = false; 
+            ctx.beginPath(); 
+        }
+
+        function draw(e) {
+            if (!drawing) return;
+            const pos = getPos(e);
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#1e3a8a'; // Royal Blue Signature tone
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            e.preventDefault();
+        }
+        
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mouseup', stop);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('touchstart', start, {passive: false});
+        canvas.addEventListener('touchend', stop);
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        
+        function clearSignature() { 
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
+            ctx.beginPath();
+        }
+    </script>
+</body>
+</html>
